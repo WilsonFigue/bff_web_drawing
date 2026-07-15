@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c4abe8"/>
+      <stop offset="1" stop-color="#7a5fb0"/>
+    </linearGradient>
+    <g id="leaf">
+      <circle cx="-4.4" cy="-4" r="6"/>
+      <circle cx="4.4" cy="-4" r="6"/>
+      <path d="M -9.2 -1.4 L 0 9.6 L 9.2 -1.4 Z"/>
+    </g>
+  </defs>
+
+  <!-- Trébol de cuatro hojas en lavanda -->
+  <g fill="url(#g)" transform="translate(32 30)">
+    <g transform="rotate(0) translate(0 -12.5)"><use href="#leaf"/></g>
+    <g transform="rotate(90) translate(0 -12.5)"><use href="#leaf"/></g>
+    <g transform="rotate(180) translate(0 -12.5)"><use href="#leaf"/></g>
+    <g transform="rotate(270) translate(0 -12.5)"><use href="#leaf"/></g>
+  </g>
+
+  <!-- Tallito -->
+  <path d="M 33 44 Q 37 52 31 59" fill="none" stroke="#7a5fb0" stroke-width="3.4" stroke-linecap="round"/>
+
+  <!-- Destello dorado -->
+  <path d="M 51 8 l 2.2 5.6 5.6 2.2 -5.6 2.2 -2.2 5.6 -2.2 -5.6 -5.6 -2.2 5.6 -2.2 z" fill="#f4c869"/>
+</svg>
