@@ -143,6 +143,7 @@ body {
     linear-gradient(180deg, var(--lavender-50) 0%, var(--lavender-100) 100%);
   background-attachment: fixed;
   min-height: 100vh;
+  min-height: 100svh; /* Safari iOS: respeta la barra de direcciones */
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -254,6 +255,10 @@ body {
 /* ---------- Destellos de fondo ---------- */
 .sparkles {
   position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0; /* fallback de inset para Safari viejo */
   inset: 0;
   pointer-events: none;
   z-index: 0;
@@ -273,6 +278,10 @@ body {
 /* ---------- Estela del cursor ---------- */
 .cursor-trail {
   position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0; /* fallback de inset para Safari viejo */
   inset: 0;
   pointer-events: none;
   z-index: 60;
@@ -281,6 +290,7 @@ body {
   position: fixed;
   color: var(--lavender-500);
   text-shadow: 0 0 8px rgba(183, 156, 224, 0.8);
+  -webkit-user-select: none; /* Safari */
   user-select: none;
   animation: trailFade 0.9s ease-out forwards;
 }
@@ -321,6 +331,7 @@ body {
 .hero {
   position: relative;
   min-height: 100vh;
+  min-height: 100svh; /* Safari iOS: respeta la barra de direcciones */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -521,6 +532,10 @@ body {
 }
 .hero-shine {
   position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0; /* fallback de inset para Safari viejo */
   inset: 0;
   background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.55) 48%, transparent 60%);
   transform: translateX(-120%);
@@ -704,6 +719,22 @@ body {
      la obra completa siempre se aprecia en el lightbox. */
   aspect-ratio: 4 / 5;
 }
+/* Safari viejo sin aspect-ratio: truco del padding para mantener el 4:5 */
+@supports not (aspect-ratio: 4 / 5) {
+  .card-media {
+    height: 0;
+    padding-top: 125%;
+  }
+  .card-media img,
+  .card-media .card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  .about-photo img {
+    height: auto;
+  }
+}
 .card-media img {
   display: block;
   width: 100%;
@@ -717,6 +748,10 @@ body {
 }
 .card-overlay {
   position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0; /* fallback de inset para Safari viejo */
   inset: 0;
   display: flex;
   align-items: center;
@@ -826,9 +861,14 @@ body {
    ============================================================ */
 .lightbox {
   position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0; /* fallback de inset para Safari viejo */
   inset: 0;
   z-index: 50;
   background: rgba(74, 58, 107, 0.45);
+  -webkit-backdrop-filter: blur(8px); /* Safari */
   backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
@@ -1040,11 +1080,11 @@ body {
   padding: 12px 12px 4px;
   border-radius: 14px;
   box-shadow: var(--shadow-soft);
-  rotate: -2.5deg;
-  transition: rotate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
+  transform: rotate(-2.5deg);
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
 }
 .about-photo:hover {
-  rotate: 0deg;
+  transform: rotate(0deg);
   box-shadow: var(--shadow-hover);
 }
 .about-photo img {
@@ -1076,12 +1116,12 @@ body {
 .tape-l {
   top: -12px;
   left: -20px;
-  rotate: -18deg;
+  transform: rotate(-18deg);
 }
 .tape-r {
   top: -12px;
   right: -20px;
-  rotate: 18deg;
+  transform: rotate(18deg);
 }
 
 /* Garabatos flotando alrededor 🐈🧶🍊 */
@@ -1421,6 +1461,10 @@ body {
    RESPONSIVE
    ============================================================ */
 @media (max-width: 860px) {
+  .hero {
+    /* Reserva espacio abajo para el "desliza", que es absoluto */
+    padding-bottom: 130px;
+  }
   .hero-inner {
     grid-template-columns: 1fr;
     text-align: center;

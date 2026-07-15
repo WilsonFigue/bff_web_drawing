@@ -20,7 +20,12 @@ export default function FloatingNav() {
     const next = theme === 'dark' ? 'light' : 'dark'
     const apply = () => {
       document.documentElement.dataset.theme = next
-      localStorage.setItem('emy-theme', next)
+      try {
+        localStorage.setItem('emy-theme', next)
+      } catch {
+        // Safari en modo privado puede bloquear localStorage; el tema
+        // igual cambia, solo no se recuerda entre visitas.
+      }
       setTheme(next)
     }
 
