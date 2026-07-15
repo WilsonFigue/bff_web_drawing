@@ -13,9 +13,14 @@
     <title>Emy Clover · Ilustradora ✨</title>
     <script>
       // Aplica el tema guardado antes del primer render para evitar parpadeo.
-      document.documentElement.dataset.theme =
-        localStorage.getItem('emy-theme') ||
-        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      // try/catch: algunos navegadores bloquean localStorage por completo.
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem('emy-theme') ||
+          (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light'
+      }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
